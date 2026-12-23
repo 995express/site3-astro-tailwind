@@ -1,6 +1,28 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  /* Star Magic Healing ICP-driven palette */
+  --color-cosmic-900: #0f0b2a;
+  --color-cosmic-800: #1a163d;
+  --color-cosmic-700: #2d235a;
+
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #06b6d4;
+
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #d39c49;
+
+  --color-cream-50: #fbf6ea;
+  --color-cream-100: #f3e8d2;
+  --color-cream-200: #ead9bb;
+  --color-cream-300: #d9c7a3;
+  --color-cream-400: #b8a683;
+  --color-cream-500: #94836a;
+
+  /* Distinctive type: Syne (display) + Manrope (body) */
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
 
 @layer base {
   html {
