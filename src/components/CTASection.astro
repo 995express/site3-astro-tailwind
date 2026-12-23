@@ -1,5 +1,5 @@
 <section id="book" class="section bg-cosmic-900 border-t border-cosmic-700">
-  <div class="max-w-3xl mx-auto px-6 text-center">
+  <div class="max-w-3xl mx-auto text-center">
     <h2 class="section-title md:text-4xl mb-6">Ready to book?</h2>
     <p class="text-lg text-cream-300/80 mb-10 leading-relaxed">
       Choose your path. <span class="text-cyan-400 font-display">Links and forms are inactive in this mockup</span> —
@@ -7,8 +7,8 @@
     </p>
 
     <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-      <a href="#" class="btn-primary w-full sm:w-auto">Book a Healing Session</a>
-      <a href="#" class="btn-secondary w-full sm:w-auto">Join the Email List</a>
+      <a href="#" class="btn-primary w-full sm:w-auto" data-demo-action="book">Book a Healing Session</a>
+      <a href="#" class="btn-secondary w-full sm:w-auto" data-demo-action="email">Join the Email List</a>
     </div>
 
     <div class="p-8 rounded-2xl border border-cosmic-700 bg-cosmic-800/50">
@@ -39,22 +39,24 @@
         Technology for Life. Galactic frequencies. Quantum healing.
       </p>
     </div>
-    <nav class="flex flex-wrap justify-center gap-6 text-sm mb-8">
-      <a href="#" class="text-cream-400/70 hover:text-cyan-400 transition-colors">How It Works</a>
-      <a href="#" class="text-cream-400/70 hover:text-cyan-400 transition-colors">For You</a>
-      <a href="#" class="text-cream-400/70 hover:text-cyan-400 transition-colors">Proof</a>
-      <a href="#" class="text-cream-400/70 hover:text-cyan-400 transition-colors">Book a Session</a>
-      <a href="#" class="text-cream-400/70 hover:text-cyan-400 transition-colors">Join Email List</a>
+    <nav class="flex flex-wrap justify-center gap-6 text-sm mb-8" aria-label="Footer">
+      <a href="#how-it-works" class="text-cream-400/70 hover:text-cyan-400 transition-colors">How It Works</a>
+      <a href="#personas" class="text-cream-400/70 hover:text-cyan-400 transition-colors">For You</a>
+      <a href="#proof" class="text-cream-400/70 hover:text-cyan-400 transition-colors">Proof</a>
+      <a href="#book" class="text-cream-400/70 hover:text-cyan-400 transition-colors">Book a Session</a>
+      <a href="#book" class="text-cream-400/70 hover:text-cyan-400 transition-colors">Join Email List</a>
     </nav>
     <div class="flex justify-center gap-6">
-      <a href="#" class="text-cream-400/60 hover:text-cyan-400 transition-colors" aria-label="Twitter">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 12v6a6 6 0 01-7.832 4.174l-.023-.005a6 6 0 01-5.664-4.174V12m0 0a6 6 0 015.668-4.174l.023.005a6 6 0 015.668 4.174V12m0 0a6 6 0 01-5.668-4.174V12m0 0a6 6 0 017.832 4.174z" />
+      <a href="#" class="text-cream-400/60 hover:text-cyan-400 transition-colors" aria-label="X (Twitter)">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
         </svg>
       </a>
       <a href="#" class="text-cream-400/60 hover:text-cyan-400 transition-colors" aria-label="Instagram">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h5.051c2.171 0 4.282 1.069 5.547 2.535l1.527 2.43c.647 1.029.647 2.348 0 3.376l-1.527 2.43a4.83 4.83 0 01-5.547 2.535H4c-2.171 0-4.282-1.069-5.547-2.535L1.498 9.935C.85 8.906.85 7.587 1.498 6.562L3.025 4.135C4.29 2.67 6.402 2 8.573 2H20c1.171 0 2.293.67 2.943 1.135l1.527 2.43c.647 1.029.647 2.348 0 3.376l-1.527 2.43c-1.265 1.466-3.376 2.535-5.547 2.535H12.45c-.217 0-.427-.026-.637-.076l-1.527-2.43A4.83 4.83 0 016.453 2H4z" />
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="0.9" fill="currentColor" stroke="none" />
         </svg>
       </a>
     </div>

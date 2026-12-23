@@ -1,16 +1,8 @@
----
-interface Props {
-  class?: string;
-}
-
-const { class: className = '' } = Astro.props;
----
-
-<header class={['fixed top-0 left-0 right-0 z-50', className].filter(Boolean).join(' ')}>
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300">
   <div class="max-w-7xl mx-auto px-6">
     <div class="flex items-center justify-between h-20">
       <!-- Logo -->
-      <a href="#" class="flex items-center gap-2 text-cream-50 focus:outline-none">
+      <a href="#hero" class="flex items-center gap-2 text-cream-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg">
         <img
           src="/logo.svg"
           alt="Star Magic Healing logo"
@@ -32,17 +24,18 @@ const { class: className = '' } = Astro.props;
 
       <!-- Primary CTA -->
       <div class="hidden md:block">
-        <a href="#" class="btn-primary">Book a Healing Session</a>
+        <a href="#" class="btn-primary" data-demo-action="book">Book a Healing Session</a>
       </div>
 
       <!-- Mobile Menu Toggle -->
       <button
         id="mobile-menu-btn"
-        class="md:hidden p-2 text-cream-50 hover:text-cyan-400 focus:outline-none"
+        class="md:hidden p-2 text-cream-50 hover:text-cyan-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg"
         aria-label="Open menu"
+        aria-controls="mobile-menu"
         aria-expanded="false"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </button>
@@ -57,45 +50,71 @@ const { class: className = '' } = Astro.props;
     <div class="p-6">
       <button
         id="mobile-menu-close"
-        class="absolute top-6 right-6 p-2 text-cream-50 hover:text-cyan-400 focus:outline-none"
+        class="absolute top-6 right-6 p-2 text-cream-50 hover:text-cyan-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg"
         aria-label="Close menu"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
-      <nav class="mt-16 space-y-6">
+      <nav class="mt-16 space-y-6" aria-label="Mobile">
         <a href="#how-it-works" class="block text-lg font-display text-cream-200 hover:text-cyan-400 transition-colors">How It Works</a>
         <a href="#personas" class="block text-lg font-display text-cream-200 hover:text-cyan-400 transition-colors">For You</a>
         <a href="#proof" class="block text-lg font-display text-cream-200 hover:text-cyan-400 transition-colors">Proof</a>
-        <a href="#" class="block text-lg font-display text-cream-200 hover:text-cyan-400 transition-colors">Book a Healing Session</a>
-        <a href="#" class="block text-lg font-display text-cream-200 hover:text-cyan-400 transition-colors">Join Email List</a>
+        <a href="#book" class="block text-lg font-display text-cream-200 hover:text-cyan-400 transition-colors">Book a Session</a>
+        <div class="pt-4 space-y-4">
+          <a href="#book" class="btn-primary w-full">Book a Healing Session</a>
+          <a href="#book" class="btn-secondary w-full">Join the Email List</a>
+        </div>
       </nav>
     </div>
   </div>
 </header>
 
 <script>
+  // Header background once the page is scrolled so text never shows through the nav
+  const header = document.getElementById('site-header');
+  const onScroll = () => {
+    if (!header) return;
+    const scrolled = window.scrollY > 24;
+    header.classList.toggle('bg-cosmic-900/85', scrolled);
+    header.classList.toggle('backdrop-blur-md', scrolled);
+    header.classList.toggle('border-b', scrolled);
+    header.classList.toggle('border-cosmic-700/60', scrolled);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mobile menu
   const btn = document.getElementById('mobile-menu-btn');
-  const close = document.getElementById('mobile-menu-close');
+  const closeBtn = document.getElementById('mobile-menu-close');
   const panel = document.getElementById('mobile-menu');
   const openIcon = btn?.querySelector('svg');
   let open = false;
 
-  function toggle() {
-    open = !open;
+  function setMenu(next: boolean) {
+    open = next;
     if (panel) {
       panel.classList.toggle('translate-x-full', !open);
       panel.classList.toggle('translate-x-0', open);
     }
-    if (btn) btn.setAttribute('aria-expanded', String(open));
+    if (btn) {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
     if (openIcon) {
       openIcon.innerHTML = open
         ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />'
         : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />';
     }
+    document.documentElement.classList.toggle('overflow-hidden', open);
   }
 
-  btn?.addEventListener('click', toggle);
-  close?.addEventListener('click', toggle);
+  btn?.addEventListener('click', () => setMenu(!open));
+  closeBtn?.addEventListener('click', () => setMenu(false));
+  // Close after choosing a destination
+  panel?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && open) setMenu(false);
+  });
 </script>
