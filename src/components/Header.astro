@@ -1,8 +1,12 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+---
+
 <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300">
   <div class="max-w-7xl mx-auto px-6">
     <div class="flex items-center justify-between h-20">
       <!-- Logo -->
-      <a href="#hero" class="flex items-center gap-2 text-cream-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg">
+      <a href="#hero" class="flex items-center gap-2 text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-light rounded-lg">
         <img
           src="/logo.svg"
           alt="Star Magic Healing logo"
@@ -16,41 +20,45 @@
 
       <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
-        <a href="#how-it-works" class="text-cream-200/90 hover:text-cyan-400 transition-colors">How It Works</a>
-        <a href="#personas" class="text-cream-200/90 hover:text-cyan-400 transition-colors">For You</a>
-        <a href="#proof" class="text-cream-200/90 hover:text-cyan-400 transition-colors">Proof</a>
-        <a href="#book" class="text-cream-200/90 hover:text-cyan-400 transition-colors">Book a Session</a>
+        <a href="#how-it-works" class="text-muted/90 hover:text-accent-light transition-colors">How It Works</a>
+        <a href="#personas" class="text-muted/90 hover:text-accent-light transition-colors">For You</a>
+        <a href="#proof" class="text-muted/90 hover:text-accent-light transition-colors">Proof</a>
+        <a href="#book" class="text-muted/90 hover:text-accent-light transition-colors">Book a Session</a>
       </nav>
 
-      <!-- Primary CTA -->
-      <div class="hidden md:block">
+      <!-- Theme switch + Primary CTA (desktop) -->
+      <div class="hidden md:flex items-center gap-3">
+        <ThemeToggle />
         <a href="#" class="btn-primary" data-demo-action="book">Book a Healing Session</a>
       </div>
 
-      <!-- Mobile Menu Toggle -->
-      <button
-        id="mobile-menu-btn"
-        class="md:hidden p-2 text-cream-50 hover:text-cyan-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg"
-        aria-label="Open menu"
-        aria-controls="mobile-menu"
-        aria-expanded="false"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
+      <!-- Theme switch + Mobile Menu Toggle -->
+      <div class="flex items-center gap-1 md:hidden">
+        <ThemeToggle />
+        <button
+          id="mobile-menu-btn"
+          class="p-2 text-ink hover:text-accent-light focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-light rounded-lg"
+          aria-label="Open menu"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
 
   <!-- Mobile Panel -->
   <div
     id="mobile-menu"
-    class="md:hidden fixed inset-0 bg-cosmic-900 z-40 transform translate-x-full transition-transform duration-300 ease-in-out"
+    class="md:hidden fixed inset-0 bg-bg z-40 transform translate-x-full transition-transform duration-300 ease-in-out"
   >
     <div class="p-6">
       <button
         id="mobile-menu-close"
-        class="absolute top-6 right-6 p-2 text-cream-50 hover:text-cyan-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg"
+        class="absolute top-6 right-6 p-2 text-ink hover:text-accent-light focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-light rounded-lg"
         aria-label="Close menu"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -58,10 +66,10 @@
         </svg>
       </button>
       <nav class="mt-16 space-y-6" aria-label="Mobile">
-        <a href="#how-it-works" class="block text-lg font-display text-cream-200 hover:text-cyan-400 transition-colors">How It Works</a>
-        <a href="#personas" class="block text-lg font-display text-cream-200 hover:text-cyan-400 transition-colors">For You</a>
-        <a href="#proof" class="block text-lg font-display text-cream-200 hover:text-cyan-400 transition-colors">Proof</a>
-        <a href="#book" class="block text-lg font-display text-cream-200 hover:text-cyan-400 transition-colors">Book a Session</a>
+        <a href="#how-it-works" class="block text-lg font-display text-muted hover:text-accent-light transition-colors">How It Works</a>
+        <a href="#personas" class="block text-lg font-display text-muted hover:text-accent-light transition-colors">For You</a>
+        <a href="#proof" class="block text-lg font-display text-muted hover:text-accent-light transition-colors">Proof</a>
+        <a href="#book" class="block text-lg font-display text-muted hover:text-accent-light transition-colors">Book a Session</a>
         <div class="pt-4 space-y-4">
           <a href="#book" class="btn-primary w-full">Book a Healing Session</a>
           <a href="#book" class="btn-secondary w-full">Join the Email List</a>
@@ -77,13 +85,31 @@
   const onScroll = () => {
     if (!header) return;
     const scrolled = window.scrollY > 24;
-    header.classList.toggle('bg-cosmic-900/85', scrolled);
+    header.classList.toggle('bg-bg/85', scrolled);
     header.classList.toggle('backdrop-blur-md', scrolled);
     header.classList.toggle('border-b', scrolled);
-    header.classList.toggle('border-cosmic-700/60', scrolled);
+    header.classList.toggle('border-line/60', scrolled);
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Light / dark theme switch (persisted)
+  const syncThemeButtons = () => {
+    const isDark = document.documentElement.classList.contains('dark');
+    document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(isDark));
+      b.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    });
+  };
+  syncThemeButtons();
+  document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+      try { localStorage.setItem('smh-theme', isDark ? 'dark' : 'light'); } catch (_) {}
+      syncThemeButtons();
+    });
+  });
 
   // Mobile menu
   const btn = document.getElementById('mobile-menu-btn');

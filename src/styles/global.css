@@ -1,23 +1,50 @@
 @import "tailwindcss";
 
-@theme {
-  /* Star Magic Healing ICP-driven palette */
-  --color-cosmic-900: #0f0b2a;
-  --color-cosmic-800: #1a163d;
-  --color-cosmic-700: #2d235a;
+/* Class-based theme switching (set by the inline head script + header toggle) */
+@custom-variant dark (&:where(.dark, .dark *));
 
-  --color-cyan-400: #22d3ee;
-  --color-cyan-500: #06b6d4;
+/* Light mode: warm cream + gold heritage palette */
+:root {
+  --smh-bg: #fbf6ea;
+  --smh-surface: #f3e8d2;
+  --smh-card: #fffdf7;
+  --smh-line: #dfcfad;
+  --smh-ink: #1a163d;
+  --smh-muted: #4a4263;
+  --smh-faint: #756a86;
+  --smh-accent: #0e7490;
+  --smh-accent-light: #0b5e73;
+  --smh-accent-ink: #fbf6ea;
+  --smh-gold: #b57d2b;
+}
 
-  --color-gold-400: #fbbf24;
-  --color-gold-500: #d39c49;
+/* Dark mode: cosmic indigo + electric cyan "Technology for Life" palette */
+.dark {
+  --smh-bg: #0f0b2a;
+  --smh-surface: #1a163d;
+  --smh-card: #141030;
+  --smh-line: #2d235a;
+  --smh-ink: #fbf6ea;
+  --smh-muted: #d9c7a3;
+  --smh-faint: #a3947b;
+  --smh-accent: #06b6d4;
+  --smh-accent-light: #22d3ee;
+  --smh-accent-ink: #0f0b2a;
+  --smh-gold: #fbbf24;
+}
 
-  --color-cream-50: #fbf6ea;
-  --color-cream-100: #f3e8d2;
-  --color-cream-200: #ead9bb;
-  --color-cream-300: #d9c7a3;
-  --color-cream-400: #b8a683;
-  --color-cream-500: #94836a;
+@theme inline {
+  --color-bg: var(--smh-bg);
+  --color-surface: var(--smh-surface);
+  --color-card: var(--smh-card);
+  --color-line: var(--smh-line);
+  --color-ink: var(--smh-ink);
+  --color-muted: var(--smh-muted);
+  --color-faint: var(--smh-faint);
+  --color-accent: var(--smh-accent);
+  --color-accent-light: var(--smh-accent-light);
+  --color-accent-ink: var(--smh-accent-ink);
+  --color-gold: var(--smh-gold);
 
   /* Distinctive type: Syne (display) + Manrope (body) */
   --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
@@ -31,24 +58,24 @@
     scroll-padding-top: 5.5rem;
   }
   body {
-    @apply bg-cosmic-900 text-cream-50 antialiased;
+    @apply bg-bg text-ink antialiased;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center px-6 py-3 bg-cyan-500 text-cosmic-900 font-display font-bold rounded-full tracking-tight transition-all duration-300 hover:bg-cyan-400 hover:shadow-[0_0_20px_rgba(34,211,238,0.6)] focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 focus:ring-offset-cosmic-900 active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center px-6 py-3 bg-accent text-accent-ink font-display font-bold rounded-full tracking-tight transition-all duration-300 hover:bg-accent-light hover:shadow-[0_0_20px_rgba(34,211,238,0.35)] focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-bg active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center px-6 py-3 bg-transparent border-2 border-cream-50 text-cream-50 font-display font-bold rounded-full tracking-tight transition-all duration-300 hover:bg-cream-50 hover:text-cosmic-900 focus:outline-none focus:ring-2 focus:ring-cream-50 focus:ring-offset-2 focus:ring-offset-cosmic-900 active:scale-95;
+    @apply inline-flex items-center justify-center px-6 py-3 bg-transparent border-2 border-ink text-ink font-display font-bold rounded-full tracking-tight transition-all duration-300 hover:bg-ink hover:text-bg focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 focus:ring-offset-bg active:scale-95;
   }
   .section {
     @apply py-20 px-6 max-w-7xl mx-auto;
   }
   .section-title {
-    @apply text-4xl md:text-6xl font-display font-bold tracking-tight text-cream-50 mb-6;
+    @apply text-4xl md:text-6xl font-display font-bold tracking-tight text-ink mb-6;
   }
   .section-subtitle {
-    @apply text-lg md:text-xl text-cream-100/80 max-w-2xl mx-auto mb-12 leading-relaxed;
+    @apply text-lg md:text-xl text-muted/80 max-w-2xl mx-auto mb-12 leading-relaxed;
   }
 }

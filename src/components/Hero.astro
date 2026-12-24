@@ -1,28 +1,39 @@
 <section id="hero" class="relative pt-32 pb-24 md:pt-48 md:pb-32 overflow-hidden">
-  <!-- Background -->
-  <div class="absolute inset-0 z-0 bg-cosmic-900">
+  <!-- Background: authored illustration for each theme -->
+  <div class="absolute inset-0 z-0 bg-bg">
     <img
-      src="/hero-bg.svg"
+      src="/hero-bg-light.svg"
       alt=""
-      class="absolute inset-0 w-full h-full object-cover"
+      class="absolute inset-0 w-full h-full object-cover dark:hidden"
       width="1600"
       height="900"
       loading="eager"
       fetchpriority="high"
       aria-hidden="true"
     />
-    <div class="absolute inset-0 bg-gradient-to-t from-cosmic-900 via-cosmic-900/70 to-cosmic-900/20" />
-    <div class="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_50%,rgba(15,11,42,0.4),transparent_75%)]" />
+    <img
+      src="/hero-bg.svg"
+      alt=""
+      class="absolute inset-0 hidden w-full h-full object-cover dark:block"
+      width="1600"
+      height="900"
+      loading="eager"
+      fetchpriority="high"
+      aria-hidden="true"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-bg via-bg/60 to-transparent" />
+    <div class="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_50%,rgba(251,246,234,0.6),transparent_75%)] dark:hidden" />
+    <div class="absolute inset-0 hidden bg-[radial-gradient(60%_60%_at_50%_50%,rgba(15,11,42,0.4),transparent_75%)] dark:block" />
   </div>
 
   <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
     <!-- Eyebrow removed per audit: no kicker, let the heading carry weight -->
     <h1 class="section-title md:text-7xl mb-8">
-      <span class="block text-cream-50">Heal at the quantum level.</span>
-      <span class="block text-cyan-400">Remember who you are.</span>
+      <span class="block text-ink">Heal at the quantum level.</span>
+      <span class="block text-accent-light">Remember who you are.</span>
     </h1>
     <p class="section-subtitle md:text-2xl mb-10">
-      Star Magic is <span class="text-cyan-400 font-display">"Technology for Life"</span> — galactic frequencies and
+      Star Magic is <span class="text-accent-light font-display">"Technology for Life"</span> — galactic frequencies and
       quantum-level programming that produce rapid physical, financial, and spiritual shifts. Not motivation.
       Not therapy. A technology you run yourself.
     </p>
